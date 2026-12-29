@@ -1,0 +1,157 @@
+---
+import { Image } from 'astro:assets';
+import texture from '../assets/images/about-texture.png';
+import glowSmall from '../assets/images/about-glow-small.svg';
+import glowLarge from '../assets/images/about-glow-large.svg';
+import amg from '../assets/images/brand-amg.svg';
+import porsche from '../assets/images/brand-porsche.svg';
+import rangeRover from '../assets/images/brand-range-rover.svg';
+import toyota from '../assets/images/brand-toyota.svg';
+import bentley from '../assets/images/brand-bentley.svg';
+import lamborghini from '../assets/images/brand-lamborghini.svg';
+import SectionHeading from './SectionHeading.astro';
+import { site } from '../data/site';
+
+// Each logo sits in a slot (width × height) with the artwork inset inside it.
+const brands = [
+  { name: 'AMG', src: amg.src, width: 178, height: 24, inset: '16.53% 2.55% 14.17% 2.39%', flip: true },
+  { name: 'Porsche', src: porsche.src, width: 210, height: 25, inset: '23.24% 2.38%' },
+  { name: 'Range Rover', src: rangeRover.src, width: 262, height: 24, inset: '18.89% 1.36%' },
+  { name: 'Toyota', src: toyota.src, width: 114, height: 20, inset: '0' },
+  { name: 'Bentley', src: bentley.src, width: 118, height: 49, inset: '14.28% 0 6.85%' },
+  { name: 'Lamborghini', src: lamborghini.src, width: 168, height: 34, inset: '0' },
+];
+---
+
+<section class="about" id="about">
+  <div class="panel">
+    <img class="glow small" src={glowSmall.src} alt="" />
+    <img class="glow large" src={glowLarge.src} alt="" />
+    <Image class="texture" src={texture} alt="" width={2286} height={1132} quality={90} />
+    <div class="intro">
+      <SectionHeading title="About Us" text={site.intro} />
+    </div>
+    <ul class="brands">
+      {
+        brands.map(({ name, src, width, height, inset, flip }) => (
+          <li style={`width:${width}px;height:${height}px`}>
+            <span style={`inset:${inset}`}>
+              <img src={src} alt={name} class:list={{ flip }} />
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding: 48px 47px 0 46px;
+    background: var(--color-white);
+  }
+
+  .panel {
+    position: relative;
+    isolation: isolate;
+    height: 450px;
+    overflow: hidden;
+    border-radius: 41px 41px 0 0;
+    background: var(--color-black);
+  }
+
+  .glow,
+  .texture {
+    position: absolute;
+    z-index: -1;
+  }
+
+  /* Browsers render this very wide blur slightly dimmer than Figma. */
+  .glow {
+    filter: brightness(1.18);
+  }
+
+  .small {
+    top: -681.8px;
+    right: -239.8px;
+  }
+
+  .large {
+    top: -625.8px;
+    right: -589.8px;
+  }
+
+  .texture {
+    top: -89px;
+    right: -252px;
+    width: 1168px;
+    height: 578px;
+    object-fit: cover;
+    mix-blend-mode: color-dodge;
+    opacity: 0.11;
+  }
+
+  .intro {
+    width: min(758px, 100% - 40px);
+    margin: 0 auto;
+    padding-top: 109px;
+  }
+
+  .brands {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(1265px, 100% - 64px);
+    margin: 76px auto 0;
+  }
+
+  li {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  li span {
+    position: absolute;
+  }
+
+  li img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .flip {
+    transform: scaleY(-1);
+  }
+
+  @media (max-width: 1240px) {
+    .about {
+      padding: 32px 20px 0;
+    }
+
+    .panel {
+      height: auto;
+      padding-bottom: 72px;
+    }
+
+    .intro {
+      padding-top: 72px;
+    }
+
+    .brands {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px 43px;
+      margin-top: 56px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .about {
+      padding-inline: 12px;
+    }
+
+    .panel {
+      border-radius: 28px 28px 0 0;
+    }
+  }
+</style>

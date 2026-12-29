@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import rear from '../assets/images/gallery-rear.jpg';
+import steering from '../assets/images/gallery-steering.jpg';
+import wheel from '../assets/images/gallery-wheel.jpg';
+import leather from '../assets/images/gallery-leather.jpg';
+import shadow from '../assets/images/gallery-shadow.svg';
+import { site } from '../data/site';
+
+const cover = 'inset:0;width:100%;height:100%';
+
+const panels = [
+  { image: rear, alt: 'Rear of a silver Mercedes-Benz G-Class', crop: 'top:-0.02%;left:-1.74%;width:103.49%;height:114.49%' },
+  { image: steering, alt: '', crop: cover, title: 'Hand Picked', text: site.intro },
+  { image: wheel, alt: 'Black alloy wheel with a red brake caliper', crop: 'top:-10.64%;left:-2.04%;width:104.2%;height:115.28%' },
+  { image: leather, alt: 'Quilted tan leather seat', crop: 'top:-16.97%;left:-5.25%;width:106.72%;height:118.06%' },
+  { image: steering, alt: 'Mercedes-Benz steering wheel and dashboard', crop: cover },
+];
+---
+
+<section class="gallery" aria-label="Details">
+  <ul>
+    {
+      panels.map(({ image, alt, crop, title, text }) => (
+        <li class:list={{ featured: title }}>
+          <Image src={image} alt={alt} style={crop} widths={[400, 800, 1200]} sizes="(max-width: 1512px) 370px, 25vw" quality={85} />
+          {title && (
+            <>
+              <div class="overlay" />
+              <img class="shadow" src={shadow.src} alt="" />
+              <div class="caption">
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            </>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .gallery {
+    container-type: inline-size;
+    overflow: hidden;
+    background: var(--color-white);
+  }
+
+  /* Five panels, wider than the viewport and centred so both ends bleed off. */
+  ul {
+    --panel: max(357px, 23.611cqw);
+    display: flex;
+    width: calc(5 * var(--panel));
+    margin-left: calc(50% - 2.5 * var(--panel) - 0.5px);
+  }
+
+  li {
+    position: relative;
+    flex: 0 0 var(--panel);
+    aspect-ratio: 357 / 484;
+    overflow: hidden;
+  }
+
+  li > img {
+    position: absolute;
+    object-fit: cover;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: #00000040;
+  }
+
+  .shadow {
+    bottom: -207.4px;
+    left: -228.4px;
+    width: 667.8px;
+    height: 641.8px;
+  }
+
+  .caption {
+    position: absolute;
+    bottom: 42px;
+    left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 267px;
+    height: 128px;
+  }
+
+  h3 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 29px;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 19px;
+  }
+
+  /* Small screens: swipe through the panels, starting on the captioned one. */
+  @media (max-width: 1240px) {
+    .gallery {
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+    }
+
+    ul {
+      --panel: min(357px, 86vw);
+      margin-left: 0;
+    }
+
+    li {
+      scroll-snap-align: center;
+    }
+
+    .featured {
+      order: -1;
+    }
+  }
+</style>

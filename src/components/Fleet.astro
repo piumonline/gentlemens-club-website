@@ -1,0 +1,116 @@
+---
+import next from '../assets/images/fleet-next.svg';
+import SectionHeading from './SectionHeading.astro';
+import VehicleCard from './VehicleCard.astro';
+import Button from './Button.astro';
+import { vehicles } from '../data/vehicles';
+import { site } from '../data/site';
+---
+
+<section class="fleet" id="inventory">
+  <div class="container">
+    <SectionHeading title="Check out our vehicle fleet" text={site.intro} />
+    <div class="carousel">
+      <ul class="track">
+        {vehicles.map((vehicle) => <li><VehicleCard vehicle={vehicle} /></li>)}
+      </ul>
+      <button class="next" type="button" aria-label="Next vehicle">
+        <img src={next.src} alt="" />
+      </button>
+    </div>
+    <div class="more">
+      <Button href="#inventory">View Inventory</Button>
+    </div>
+  </div>
+</section>
+
+<script>
+  // The arrow cycles the cards: the first one moves to the end.
+  const track = document.querySelector<HTMLElement>('.track');
+
+  document.querySelector('.next')?.addEventListener('click', () => {
+    const [first, second] = track?.children ?? [];
+    if (!track || !first || !second) return;
+
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    track.append(first);
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (const card of track.children) {
+      card.animate(
+        card === first
+          ? [{ opacity: 0 }, { opacity: 1 }]
+          : [{ transform: `translateX(${step}px)` }, { transform: 'none' }],
+        { duration: 350, easing: 'ease-out' },
+      );
+    }
+  });
+</script>
+
+<style>
+  .fleet {
+    min-height: var(--section-height);
+    padding-block: 102px 104px;
+    background: var(--color-black);
+  }
+
+  .carousel {
+    position: relative;
+    margin-top: 48px;
+  }
+
+  .track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .next {
+    position: absolute;
+    top: 206px;
+    right: 0;
+    width: 50px;
+    height: 157px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .next img {
+    position: absolute;
+    top: -14.5px;
+    left: -22.5px;
+    pointer-events: none;
+  }
+
+  .more {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 32px;
+  }
+
+  /* Not enough room for three cards: swipe instead. */
+  @media (max-width: 1240px) {
+    .fleet {
+      min-height: 0;
+      padding-block: 80px;
+    }
+
+    .track {
+      grid-template-columns: none;
+      grid-auto-columns: min(424px, 100%);
+      grid-auto-flow: column;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+
+    li {
+      scroll-snap-align: start;
+    }
+
+    .next {
+      display: none;
+    }
+  }
+</style>

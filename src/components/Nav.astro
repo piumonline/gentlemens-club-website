@@ -1,0 +1,158 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/images/logo.png';
+import { site } from '../data/site';
+
+const links = [
+  { label: 'Home', href: '#home' },
+  { label: 'About Us', href: '#about' },
+  { label: 'Inventory', href: '#inventory' },
+];
+---
+
+<header class="nav">
+  <a class="logo" href="#home" aria-label={`${site.name} home`}>
+    <Image src={logo} alt="" width={348} height={348} loading="eager" />
+  </a>
+  <button class="toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+    <span class="sr-only">Menu</span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+  <nav id="nav-menu" aria-label="Main">
+    {links.map(({ label, href }) => <a class="link" href={href}>{label}</a>)}
+    <a class="contact" href="#contact">Contact Us</a>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.toggle');
+  const menu = document.getElementById('nav-menu');
+
+  function setOpen(open: boolean) {
+    toggle?.setAttribute('aria-expanded', String(open));
+    menu?.classList.toggle('open', open);
+  }
+
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu?.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+</script>
+
+<style>
+  .nav {
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    padding: 0 51px 0 65px;
+    background: var(--color-black);
+  }
+
+  .logo img {
+    width: 116px;
+    height: 61px;
+    object-fit: cover;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    line-height: 19px;
+  }
+
+  .link {
+    transition: color 0.2s;
+  }
+
+  .link:hover {
+    color: var(--color-gold);
+  }
+
+  .contact {
+    padding: 8px 10px;
+    border-radius: 4px;
+    background: var(--color-light);
+    color: var(--color-black);
+    transition: background-color 0.2s;
+  }
+
+  .contact:hover {
+    background: var(--color-gold);
+  }
+
+  .toggle {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .nav {
+      padding: 0 20px;
+    }
+
+    .toggle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .bar {
+      width: 26px;
+      height: 1.5px;
+      background: var(--color-light);
+      transition: transform 0.2s;
+    }
+
+    .toggle[aria-expanded='true'] .bar:nth-of-type(2) {
+      transform: translateY(4.75px) rotate(45deg);
+    }
+
+    .toggle[aria-expanded='true'] .bar:nth-of-type(3) {
+      transform: translateY(-4.75px) rotate(-45deg);
+    }
+
+    nav {
+      position: absolute;
+      inset: 80px 0 auto;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      padding: 8px 20px 24px;
+      background: var(--color-black);
+    }
+
+    nav.open {
+      display: flex;
+    }
+
+    .link {
+      padding: 13px 0;
+    }
+
+    .contact {
+      margin-top: 8px;
+      padding: 13px;
+      text-align: center;
+    }
+  }
+</style>

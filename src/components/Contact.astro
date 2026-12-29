@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import fleet from '../assets/images/contact-fleet.png';
+import watermark from '../assets/images/logo-watermark.png';
+import shadowTop from '../assets/images/contact-shadow-top.svg';
+import shadowBottom from '../assets/images/contact-shadow-bottom.svg';
+import SectionHeading from './SectionHeading.astro';
+import Button from './Button.astro';
+import { site } from '../data/site';
+---
+
+<section class="contact" id="contact">
+  <Image class="photo" src={fleet} alt="Five luxury vehicles lined up in the showroom" quality={95} />
+  <img class="shadow top" src={shadowTop.src} alt="" />
+  <img class="shadow bottom" src={shadowBottom.src} alt="" />
+  <div class="fade top"></div>
+  <div class="fade bottom"></div>
+  <Image class="watermark" src={watermark} alt="" />
+  <div class="content">
+    <SectionHeading title="Talk with us" text={site.intro} />
+    <div class="actions">
+      <Button href="#inventory">View Inventory</Button>
+      <Button href={site.contactHref} variant="outline">Contact Us</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    height: var(--section-height);
+    overflow: hidden;
+    background: var(--color-black);
+  }
+
+  .photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .shadow {
+    position: absolute;
+    left: calc(50% - 72.5px);
+    transform: translateX(-50%);
+  }
+
+  .shadow.top {
+    top: -364.1px;
+    width: max(2349.2px, 155.37vw);
+    height: 915.2px;
+  }
+
+  .shadow.bottom {
+    bottom: -335.1px;
+    width: max(2099.2px, 138.84vw);
+    height: 843.2px;
+  }
+
+  .fade {
+    position: absolute;
+    inset-inline: 0;
+    height: 353px;
+  }
+
+  .fade.top {
+    top: 0;
+    background: linear-gradient(to bottom, #000, #0000);
+  }
+
+  .fade.bottom {
+    bottom: 0;
+    background: linear-gradient(to top, #000, #0000);
+  }
+
+  .watermark {
+    position: absolute;
+    bottom: 123px;
+    left: calc(50% - 161px);
+    width: 322px;
+    height: 106px;
+    object-fit: fill;
+  }
+
+  .content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: min(758px, 100% - 40px);
+    margin-inline: auto;
+    padding-top: 94px;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  @media (max-width: 760px) {
+    .contact {
+      height: 820px;
+    }
+  }
+</style>

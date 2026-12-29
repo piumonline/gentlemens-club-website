@@ -1,0 +1,31 @@
+---
+import { getImage } from 'astro:assets';
+import '@fontsource-variable/inter';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/700.css';
+import '../styles/global.css';
+import logo from '../assets/images/logo.png';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = `${site.name} — Crafted for the Elite`, description = site.description } = Astro.props;
+const icon = await getImage({ src: logo, width: 64, height: 64, format: 'png' });
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href={icon.src} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

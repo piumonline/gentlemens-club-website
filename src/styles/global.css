@@ -1,0 +1,100 @@
+@font-face {
+  font-family: 'Lastik Fallback';
+  src: url('@fontsource/libre-caslon-condensed/files/libre-caslon-condensed-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+  size-adjust: 106%;
+}
+
+:root {
+  --color-black: #000;
+  --color-white: #fff;
+  --color-light: #e6e6e6;
+  --color-gold: #d39421;
+  --color-ink: #212121;
+  --color-body: #1e1e1e;
+  --color-muted: #717171;
+
+  --font-body: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-hero: 'Cormorant Garamond', Georgia, serif;
+  /* The design uses Lastik, a commercial font. An open font scaled to the
+     same width stands in until a licensed copy is added (see README). */
+  --font-heading: 'Lastik', 'Lastik Fallback', Georgia, serif;
+
+  /* Figma sets 12px and 20px Inter a hair tighter than browsers do.
+     Paragraphs at those sizes use this to keep the design's line breaks. */
+  --tracking-inter: -0.0025em;
+
+  --gutter: clamp(20px, 5.55vw, 84px);
+  --section-height: 982px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-black);
+  color: var(--color-light);
+  font-family: var(--font-body);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  font-optical-sizing: none;
+}
+
+h1, h2, h3, p, dl, dd, ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(1312px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
